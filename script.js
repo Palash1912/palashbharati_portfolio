@@ -21,6 +21,20 @@ if (
   }
 
   document.head.appendChild(analyticsScript);
+
+  // Umami measures "Visit duration" from the first to the last event in a visit.
+  // A single pageview always reports 0s, so send a custom event with the elapsed
+  // time whenever the tab is hidden (tab switch, navigation, or close).
+  const pageLoadedAt = Date.now();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "hidden") return;
+
+    const seconds = Math.round((Date.now() - pageLoadedAt) / 1000);
+    if (seconds < 1) return;
+
+    window.umami?.track?.("Time on page", { seconds });
+  });
 }
 
 const updateHeader = () => {
