@@ -20,7 +20,7 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0d0f11" />
     <title>Palash Bharati — AI Software Engineer</title>
-    <link rel="stylesheet" href="styles.css?v=20261025-1" />
+    <link rel="stylesheet" href="styles.css?v=20261208-10" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%230d0f11%22/><text x=%2250%22 y=%2265%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22%23c8cdd3%22 font-family=%22Arial%22 font-weight=%22700%22>PB</text></svg>"
@@ -78,7 +78,7 @@
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#capabilities">Capabilities</a>
-          <a href="#hire" data-umami-event="Nav Resume">Resume</a>
+          <a href="resume.html" data-umami-event="Nav Resume">Resume</a>
           <a class="nav-cta" href="#contact" data-umami-event="Nav Contact">
             Let's talk
           </a>
@@ -263,6 +263,54 @@
               </div>
             </article>
 
+            <article class="project-card project-featured" data-reveal>
+              <div class="project-visual finsight-visual" aria-hidden="true">
+                <div class="finsight-stat">
+                  <span>Statement to rewards</span>
+                  <strong>Deterministic</strong>
+                </div>
+                <div class="finsight-bars">
+                  <span style="height: 48%"></span>
+                  <span style="height: 72%"></span>
+                  <span style="height: 56%"></span>
+                  <span style="height: 88%"></span>
+                  <span style="height: 64%"></span>
+                  <span style="height: 92%"></span>
+                </div>
+                <div class="finsight-chip">Reward leak flagged · Fuel</div>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span>Full-stack AI</span>
+                  <span>2026</span>
+                </div>
+                <h3>FinSight AI</h3>
+                <p>
+                  A self-hostable, privacy-first credit card intelligence platform.
+                  It turns statement PDFs into deterministic reward totals,
+                  reconciliation checks, and analytics, with an AI assistant built on LangGraph
+                  that only calls read-only tools.
+                </p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li>Python</li>
+                  <li>LangGraph</li>
+                  <li>FastAPI</li>
+                  <li>Next.js</li>
+                  <li>PostgreSQL</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Palash1912/FinSight-CardTracker"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-umami-event="Project FinSight AI Source"
+                  >
+                    View source <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
             <article class="project-card" data-reveal>
               <div class="project-visual news-visual" aria-hidden="true">
                 <div class="message message-in">Did this headline really happen?</div>
@@ -354,6 +402,7 @@
                 </div>
               </div>
             </article>
+
           </div>
 
           <div class="more-projects" data-reveal>
@@ -402,8 +451,9 @@
               <div>
                 <span class="highlight-number">01</span>
                 <p>
-                  Productionized a multi-agent customer-support system with
-                  <strong>LangGraph, semantic routing, MCP tool calling, and pgvector</strong>.
+                  Productionized a <strong>LangGraph</strong> multi-agent system with
+                  <strong>20+ subagents</strong>, serving <strong>10K+ customer queries daily</strong>
+                  through semantic intent routing, MCP tool calling, and pgvector search.
                 </p>
               </div>
               <div>
@@ -603,6 +653,6 @@
     </footer>
 
     <script src="portfolio.config.js"></script>
-    <script src="script.js?v=20261207-1"></script>
+    <script src="script.js?v=20261208-2"></script>
   </body>
 </html>

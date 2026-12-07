@@ -33,7 +33,7 @@ if (
     const seconds = Math.round((Date.now() - pageLoadedAt) / 1000);
     if (seconds < 1) return;
 
-    window.umami?.track?.("Time on page", { seconds });
+    window.umami?.track?.("Time on page", { seconds, page: location.pathname });
   });
 }
 
@@ -129,3 +129,51 @@ if (resumeFileId) {
     item.textContent = resumeConfig.fileName || "Resume.pdf";
   });
 }
+
+// --- Engagement tracking (Umami custom events) ---
+const trackEvent = (name, data) => window.umami?.track?.(name, data);
+
+// Section views: fire once per section when at least half of it is on screen.
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        trackEvent("Section viewed", { section: entry.target.id });
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  ["work", "experience", "capabilities", "hire", "contact"].forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+  });
+}
+
+// Scroll depth: fire once per milestone (25, 50, 75, 100 percent).
+const scrollMilestones = [25, 50, 75, 100];
+const reachedMilestones = new Set();
+
+const checkScrollDepth = () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollable <= 0) return;
+
+  const percent = Math.round((window.scrollY / scrollable) * 100);
+  scrollMilestones.forEach((milestone) => {
+    if (percent >= milestone && !reachedMilestones.has(milestone)) {
+      reachedMilestones.add(milestone);
+      trackEvent("Scroll depth", { percent: milestone, page: location.pathname });
+    }
+  });
+};
+
+window.addEventListener("scroll", checkScrollDepth, { passive: true });
+
+// Mobile menu: track opens only, not closes.
+menuButton?.addEventListener("click", () => {
+  if (menuButton.getAttribute("aria-expanded") !== "true") {
+    trackEvent("Mobile menu opened");
+  }
+});

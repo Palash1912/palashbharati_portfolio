@@ -360,8 +360,9 @@ p {
 .hero-title-role {
   display: block;
   margin-top: 0.22em;
+  color: #6ea8fe;
   font-size: 0.52em;
-  font-weight: 560;
+  font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.05;
 }
@@ -427,6 +428,7 @@ p {
 
 .button-primary:hover {
   background: var(--action-hover);
+
 }
 
 .button-secondary {
@@ -1033,6 +1035,56 @@ p {
     #1b1f23;
 }
 
+.finsight-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: clamp(30px, 5vw, 72px);
+  background:
+    radial-gradient(circle at 80% 15%, rgba(110, 168, 254, 0.14), transparent 40%),
+    #14181d;
+}
+
+.finsight-stat span {
+  display: block;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.finsight-stat strong {
+  display: block;
+  margin-top: 6px;
+  color: #e3e6e9;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.finsight-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 200px;
+}
+
+.finsight-bars span {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(#6ea8fe, rgba(110, 168, 254, 0.18));
+}
+
+.finsight-chip {
+  width: fit-content;
+  padding: 8px 12px;
+  border: 1px solid rgba(110, 168, 254, 0.35);
+  border-radius: 999px;
+  color: #a9c8ff;
+  font-size: 0.72rem;
+}
+
 .message {
   width: fit-content;
   max-width: 76%;
@@ -1197,12 +1249,11 @@ p {
 }
 
 .role-company {
-  margin-bottom: 5px;
-  color: var(--lime);
-  font-size: 0.7rem;
-  font-weight: 780;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: #6ea8fe;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .role-header h3 {
