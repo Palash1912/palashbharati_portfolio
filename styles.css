@@ -422,12 +422,13 @@ p {
 }
 
 .button-primary {
-  background: #73a9e9;
+  background: var(--action);
   color: var(--white);
 }
 
 .button-primary:hover {
-  background: #5f97d9;
+  background: var(--action-hover);
+
 }
 
 .button-secondary {
